@@ -1,0 +1,277 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  atmosphere{
+    pressure:r=760
+    temperature:r=15
+  }
+
+  player{
+    army:i=1
+    wing:t="t1_tank_spawn_01"
+  }
+
+  player_teamB{
+    army:i=2
+    wing:t="t2_tank_spawn_01"
+  }
+
+  mission{
+    level:t="levels/avg_finland.bin"
+    type:t="domination"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+    environment:t="Day"
+    weather:t="clear"
+    name:t="finland_duel_1v1"
+    locName:t="Дуэль 1 на 1: Финляндия (Малая зона)"
+    locDesc:t="Урезанная турнирная версия карты Финляндия с одной точкой захвата."
+    scoreLimit:i=5000
+    timeLimit:i=15
+    deathPenaltyMul:r=1
+    ctaCaptureZoneEqualPenaltyMul:r=0
+    country_axis:t="germany"
+    country_allies:t="ussr"
+    allowEmptyTeams:b=yes
+  }
+
+  spectator_points{}
+
+  briefing{
+    place_loc:t=""
+    date_loc:t=""
+    objective_loc:t=""
+    music:t="action_01"
+
+    part{
+      event:t=""
+      minTime:i=0
+      slide{
+        map:b=yes
+        minTime:i=4
+        picture:t=""
+        showAirMap:b=no
+        icon{
+          icontype:t="tank"
+          side:t="ally"
+          target:t="t1_tank_spawn_01"
+        }
+        icon{
+          icontype:t="tank"
+          side:t="enemy"
+          target:t="t2_tank_spawn_01"
+        }
+        icon{
+          icontype:t="basezone_A"
+          side:t="neutral"
+          target:t="capture_zone_01"
+        }
+      }
+    }
+  }
+}
+
+imports{}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  init{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      initMission{}
+    }
+
+    conditions{}
+
+    actions{
+      missionSetBattleArea{
+        area:t="battle_area"
+      }
+      missionMarkAsCaptureZone{
+        army:i=0
+        timeMultiplier:r=1
+        disableZone:b=no
+        name_for_respawn_base:t=""
+        target:t="capture_zone_01"
+        canCaptureOnGround:b=yes
+        canCaptureInAir:b=no
+        playAirfieldSound:b=no
+        captureNoPenalty:b=yes
+        zoneDefenders{
+        }
+      }
+    }
+
+    else_actions{}
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  arcade_capture_zone{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=900
+      scoreConst:i=100
+      scoreTime:i=400
+    }
+
+    onSuccess{}
+    onFailed{}
+  }
+}
+
+variables{}
+dialogs{}
+airfields{}
+effects{}
+
+units{
+  armada{
+    name:t="t1_tank_spawn_01"
+    tm:m=[
+      [0, 0, -1]
+      [0, 1, 0]
+      [1, 0, 0]
+      [-100, 15, 220]
+    ]
+    unit_class:t="dummy"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      isDelayed:b=yes
+    }
+
+    way{}
+  }
+
+  armada{
+    name:t="t2_tank_spawn_01"
+    tm:m=[
+      [0, 0, 1]
+      [0, 1, 0]
+      [-1, 0, 0]
+      [-100, 15, -260]
+    ]
+    unit_class:t="dummy"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      isDelayed:b=yes
+    }
+
+    way{}
+  }
+}
+
+areas{
+  battle_area{
+    type:t="Box"
+    tm:m=[
+      [500, 0, 0]
+      [0, 150, 0]
+      [0, 0, 600]
+      [-100, 15, -20]
+    ]
+    objLayer:i=0
+    props{}
+  }
+
+  capture_zone_01{
+    type:t="Cylinder"
+    tm:m=[
+      [35, 0, 0]
+      [0, 30, 0]
+      [0, 0, 35]
+      [-100, 15, -20]
+    ]
+    objLayer:i=0
+    props{}
+  }
+
+  t1_spawn_zone{
+    type:t="Sphere"
+    tm:m=[
+      [25, 0, 0]
+      [0, 25, 0]
+      [0, 0, 25]
+      [-100, 15, 220]
+    ]
+    objLayer:i=0
+    props{}
+  }
+
+  t2_spawn_zone{
+    type:t="Sphere"
+    tm:m=[
+      [25, 0, 0]
+      [0, 25, 0]
+      [0, 0, 25]
+      [-100, 15, -260]
+    ]
+    objLayer:i=0
+    props{}
+  }
+}
+
+objLayers{}
+wayPoints{}
