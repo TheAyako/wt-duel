@@ -9,12 +9,12 @@ mission_settings{
 
   player{
     army:i=1
-    wing:t="t1_tank_spawn_01"
+    wing:t="t1_player01"
   }
 
   player_teamB{
     army:i=2
-    wing:t="t2_tank_spawn_01"
+    wing:t="t2_player01"
   }
 
   mission{
@@ -25,8 +25,8 @@ mission_settings{
     environment:t="Day"
     weather:t="clear"
     name:t="finland_duel_1v1"
-    locName:t="Дуэль 1 на 1: Финляндия (Малая зона)"
-    locDesc:t="Урезанная турнирная версия карты Финляндия с одной точкой захвата."
+    locName:t="Дуэль 1 на 1: Финляндия"
+    locDesc:t="Урезанная карта Финляндия с одной точкой захвата."
     scoreLimit:i=5000
     timeLimit:i=15
     deathPenaltyMul:r=1
@@ -37,39 +37,6 @@ mission_settings{
   }
 
   spectator_points{}
-
-  briefing{
-    place_loc:t=""
-    date_loc:t=""
-    objective_loc:t=""
-    music:t="action_01"
-
-    part{
-      event:t=""
-      minTime:i=0
-      slide{
-        map:b=yes
-        minTime:i=4
-        picture:t=""
-        showAirMap:b=no
-        icon{
-          icontype:t="tank"
-          side:t="ally"
-          target:t="t1_tank_spawn_01"
-        }
-        icon{
-          icontype:t="tank"
-          side:t="enemy"
-          target:t="t2_tank_spawn_01"
-        }
-        icon{
-          icontype:t="basezone_A"
-          side:t="neutral"
-          target:t="capture_zone_01"
-        }
-      }
-    }
-  }
 }
 
 imports{}
@@ -98,6 +65,38 @@ triggers{
       missionSetBattleArea{
         area:t="battle_area"
       }
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/spawn_1"
+        spawnEffect:b=no
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        forceCreate:b=no
+        useExisting:b=no
+        ignoreTeamsOnReuse:b=no
+        target:t="t1_spawn_zone"
+        team:t="A"
+        tags{
+          tank:b=yes
+        }
+      }
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/spawn_2"
+        spawnEffect:b=no
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        forceCreate:b=no
+        useExisting:b=no
+        ignoreTeamsOnReuse:b=no
+        target:t="t2_spawn_zone"
+        team:t="B"
+        tags{
+          tank:b=yes
+        }
+      }
       missionMarkAsCaptureZone{
         army:i=0
         timeMultiplier:r=1
@@ -108,8 +107,7 @@ triggers{
         canCaptureInAir:b=no
         playAirfieldSound:b=no
         captureNoPenalty:b=yes
-        zoneDefenders{
-        }
+        zoneDefenders{}
       }
     }
 
@@ -144,15 +142,15 @@ airfields{}
 effects{}
 
 units{
-  armada{
-    name:t="t1_tank_spawn_01"
+  tankModels{
+    name:t="t1_player01"
     tm:m=[
       [0, 0, -1]
       [0, 1, 0]
       [1, 0, 0]
       [-100, 15, 220]
     ]
-    unit_class:t="dummy"
+    unit_class:t="ussr_t_34_85_zis_53"
     closed_waypoints:b=no
     isShipSpline:b=no
     shipTurnRadius:r=100
@@ -171,10 +169,6 @@ units{
     props{
       army:i=1
       count:i=1
-      free_distance:r=70
-      floating_distance:r=50
-      minimum_distance_to_earth:r=20
-      altLimit:r=6000
       attack_type:t="fire_at_will"
       skill:i=4
       isDelayed:b=yes
@@ -183,15 +177,15 @@ units{
     way{}
   }
 
-  armada{
-    name:t="t2_tank_spawn_01"
+  tankModels{
+    name:t="t2_player01"
     tm:m=[
       [0, 0, 1]
       [0, 1, 0]
       [-1, 0, 0]
       [-100, 15, -260]
     ]
-    unit_class:t="dummy"
+    unit_class:t="germ_pzkpfw_V_ausf_g_panther"
     closed_waypoints:b=no
     isShipSpline:b=no
     shipTurnRadius:r=100
@@ -210,10 +204,6 @@ units{
     props{
       army:i=2
       count:i=1
-      free_distance:r=70
-      floating_distance:r=50
-      minimum_distance_to_earth:r=20
-      altLimit:r=6000
       attack_type:t="fire_at_will"
       skill:i=4
       isDelayed:b=yes
